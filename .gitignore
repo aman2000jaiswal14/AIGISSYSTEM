@@ -1,0 +1,48 @@
+# Dependency directories
+node_modules/
+/FRONTENDCLIENT/node_modules/
+/FRONTENDCLIENT/dist/
+.vite/
+
+# Compiled Go Binaries and Executables
+*_bin
+gisserver_bin
+documents_bin
+mapmanager_bin
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Environments and Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Local Logs
+.logs/
+*.log
+
+# Workspace / Raw Data / Upload Store
+/DOCUMENTS/uploads/
+/MAPMANAGER/raw_input/
+/MAPMANAGER/tiles/
+/RAWMAPFILES/*
+!/RAWMAPFILES/.gitkeep
+
+# IDE and OS Metadata
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

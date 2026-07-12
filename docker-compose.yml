@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # Spatial database
+  postgis:
+    image: postgis/postgis:15-3.3
+    container_name: aigis_postgis
+    environment:
+      POSTGRES_USER: gis_user
+      POSTGRES_PASSWORD: gis_pass
+      POSTGRES_DB: gis_db
+    ports:
+      - "7450:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # High-rate telemetry time-series store
+  questdb:
+    image: questdb/questdb:7.3.9
+    container_name: aigis_questdb
+    ports:
+      - "7460:9000"   # Console & REST API
+      - "7461:9009"   # Influx Line Protocol (ILP) TCP
+    volumes:
+      - questdb_data:/var/lib/questdb/db
+    restart: unless-stopped
+
+  # Fast Vector DB
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: aigis_qdrant
+    ports:
+      - "7470:6333"   # REST API
+      - "7471:6334"   # gRPC API
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # llama.cpp API stub server for offline development testing
+  llama_mock:
+    image: node:18-alpine
+    container_name: aigis_llama_mock
+    ports:
+      - "7480:7480"
+    working_dir: /app
+    entrypoint: >
+      node -e "
+      const http = require('http');
+      const server = http.createServer((req, res) => {
+        res.setHeader('Content-Type', 'application/json');
+        if (req.url === '/v1/chat/completions') {
+          res.writeHead(200);
+          res.end(JSON.stringify({
+            choices: [{
+              message: {
+                role: 'assistant',
+                content: 'This is a high-performance offline AI response from the air-gapped simulated model.'
+              }
+            }]
+          }));
+        } else {
+          res.writeHead(404);
+          res.end(JSON.stringify({ error: 'Not Found' }));
+        }
+      });
+      server.listen(7480, () => console.log('Mock Llama Server listening on 7480'));
+      "
+    restart: unless-stopped
+
+volumes:
+  postgis_data:
+  questdb_data:
+  qdrant_data:
