@@ -13,6 +13,7 @@ type Config struct {
 	QuestDBURL     string
 	QuestDBILPPort string
 	TileDir        string
+	AllowedOrigin  string
 }
 
 var AppConfig Config
@@ -25,6 +26,7 @@ func LoadConfig() {
 		QuestDBURL:     "http://localhost:7460",
 		QuestDBILPPort: "7461",
 		TileDir:        "../MAPMANAGER/tiles",
+		AllowedOrigin:  "*",
 	}
 
 	file, err := os.Open(".env")
@@ -55,6 +57,8 @@ func LoadConfig() {
 			AppConfig.QuestDBILPPort = val
 		case "TILE_DIR":
 			AppConfig.TileDir = val
+		case "ALLOWED_ORIGIN":
+			AppConfig.AllowedOrigin = val
 		}
 	}
 

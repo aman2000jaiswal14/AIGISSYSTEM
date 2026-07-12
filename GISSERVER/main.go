@@ -33,6 +33,7 @@ func main() {
 	mux.HandleFunc("/health", handlers.HandleHealth)
 	mux.HandleFunc("/api/fleet", handlers.HandleFleet)
 	mux.HandleFunc("/api/telemetry/history", handlers.HandleTelemetryHistory)
+	mux.HandleFunc("/api/metrics", handlers.HandleMetrics)
 	mux.HandleFunc("/telemetry/ws", handlers.HandleWS)
 
 	// Static map tiler pipeline endpoint

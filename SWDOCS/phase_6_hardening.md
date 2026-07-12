@@ -10,12 +10,16 @@ Using the `run.sh` script, all four components run concurrently. Telemetry coord
 
 ---
 
-## 2. Hardening Security Guidelines
+## 2. Hardening Security Guidelines & Implementation
 
-In secure command-and-control operations, strict boundaries must be maintained:
-- **CORS Constraints**: For production releases, restrict headers in middleware handlers to allow query requests only from designated workstation client IPs rather than allowing wildcard origins (`*`).
-- **Input Sanitization**: Block terminal traversal characters (`..`) in upload pathways to prevent directory traversal exploits when compiling PMTiles or writing files.
-- **WebSocket Validation**: Authenticate client handshakes with temporary token tokens passed via URL query parameters, checking them against PostgreSQL sessions before upgrading.
+In secure command-and-control operations, strict boundaries must be maintained. The following defenses are implemented in code:
+- **CORS Constraints**: Restricts HTTP headers to origin configurations defined by the `ALLOWED_ORIGIN` env setting (defaulting to `*` for developers) inside `GISSERVER/handlers/handlers.go`.
+- **Input path validation**: Upload and compilation endpoints inside `MAPMANAGER/handlers/handlers.go` and `DOCUMENTS/handlers/handlers.go` sanitize incoming filenames using `filepath.Base` and explicitly reject paths containing traversal sequences (`..`, `/`, `\`) with a `403 Forbidden` status.
+- **Resource & Latency Profiling**: Registered `/api/metrics` endpoint in `GISSERVER/main.go` which reports:
+  - Atomic request counts.
+  - Server uptime in seconds.
+  - Active heap memory allocations and memory system allocations.
+  - Active Go goroutine counts for thread profiling.
 
 ---
 

@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"runtime"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"gisserver/config"
@@ -16,9 +18,18 @@ import (
 	"github.com/gorilla/websocket"
 )
 
+var (
+	startTime    = time.Now()
+	requestCount int64
+)
+
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
-		return true // Allow all origins for local/air-gapped development
+		origin := r.Header.Get("Origin")
+		if config.AppConfig.AllowedOrigin == "*" || config.AppConfig.AllowedOrigin == "" {
+			return true
+		}
+		return origin == config.AppConfig.AllowedOrigin
 	},
 }
 
@@ -141,9 +152,31 @@ func HandleWS(w http.ResponseWriter, r *http.Request) {
 	}()
 }
 
+func HandleMetrics(w http.ResponseWriter, r *http.Request) {
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+
+	stats := map[string]interface{}{
+		"uptime_seconds": time.Since(startTime).Seconds(),
+		"total_requests": atomic.LoadInt64(&requestCount),
+		"memory_alloc_mb": float64(m.Alloc) / 1024 / 1024,
+		"sys_memory_mb":   float64(m.Sys) / 1024 / 1024,
+		"num_goroutines":  runtime.NumGoroutine(),
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(stats)
+}
+
 func CORSMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
+		atomic.AddInt64(&requestCount, 1)
+
+		origin := config.AppConfig.AllowedOrigin
+		if origin == "" {
+			origin = "*"
+		}
+		w.Header().Set("Access-Control-Allow-Origin", origin)
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, DELETE")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Range")
 		w.Header().Set("Access-Control-Expose-Headers", "Content-Range, Content-Length, Accept-Ranges")

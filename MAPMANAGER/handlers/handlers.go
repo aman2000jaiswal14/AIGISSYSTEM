@@ -51,6 +51,13 @@ func HandleCompile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Hardening: Sanitize and validate filename input against path traversal
+	cleanFile := filepath.Base(req.FileName)
+	if cleanFile != req.FileName || strings.Contains(req.FileName, "..") || strings.Contains(req.FileName, "/") || strings.Contains(req.FileName, "\\") {
+		http.Error(w, "Forbidden path characters in filename", http.StatusForbidden)
+		return
+	}
+
 	outputPath, status := services.CompileMap(req.FileName, req.Type, req.LayerID)
 
 	w.Header().Set("Content-Type", "application/json")
@@ -94,6 +101,13 @@ func HandleUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer file.Close()
+
+	// Hardening: Sanitize and validate uploaded filename input
+	destName := filepath.Base(handler.Filename)
+	if destName != handler.Filename || strings.Contains(handler.Filename, "..") || strings.Contains(handler.Filename, "/") || strings.Contains(handler.Filename, "\\") {
+		http.Error(w, "Forbidden path characters in filename", http.StatusForbidden)
+		return
+	}
 
 	destPath := filepath.Join(config.AppConfig.RawDataDir, handler.Filename)
 	destFile, err := os.OpenFile(destPath, os.O_WRONLY|os.O_CREATE, 0666)
