@@ -329,11 +329,12 @@ function App() {
           mapRef={map}
           trailSourceAddedRef={trailSourceAdded}
           markersRef={markersRef}
+          isLeftPanelCollapsed={isLeftPanelCollapsed}
         />
 
         {/* Floating Side Panel Toggles */}
         <button 
-          className="panel-toggle-btn left" 
+          className={`panel-toggle-btn left ${isLeftPanelCollapsed ? 'collapsed' : 'expanded'}`}
           onClick={() => setIsLeftPanelCollapsed(!isLeftPanelCollapsed)}
         >
           {isLeftPanelCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
@@ -350,7 +351,7 @@ function App() {
         />
 
         <button 
-          className="panel-toggle-btn right" 
+          className={`panel-toggle-btn right ${isRightPanelCollapsed ? 'collapsed' : 'expanded'}`}
           onClick={() => setIsRightPanelCollapsed(!isRightPanelCollapsed)}
         >
           {isRightPanelCollapsed ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}

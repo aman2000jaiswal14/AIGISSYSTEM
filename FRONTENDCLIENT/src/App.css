@@ -185,21 +185,32 @@
   border-color: var(--accent-cyan);
 }
 
-.panel-toggle-btn.left {
+/* Sibling-independent toggle button positions */
+.panel-toggle-btn.left.collapsed {
   left: 12px;
 }
 
-.panel-toggle-btn.right {
-  right: 12px;
-}
-
-/* When panels are open, shift toggle behind panel */
-.side-panel:not(.collapsed) ~ .panel-toggle-btn.left {
+.panel-toggle-btn.left.expanded {
   left: 324px;
 }
 
-.side-panel:not(.collapsed) ~ .panel-toggle-btn.right {
+.panel-toggle-btn.right.collapsed {
+  right: 12px;
+}
+
+.panel-toggle-btn.right.expanded {
   right: 324px;
+}
+
+/* Maplibre Control dynamic positioning and transition */
+.maplibregl-ctrl-top-left {
+  top: 55px !important;
+  left: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.map-viewport.left-expanded .maplibregl-ctrl-top-left {
+  left: 324px !important;
 }
 
 /* Fleet List Component */

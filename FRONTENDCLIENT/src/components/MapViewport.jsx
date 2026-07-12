@@ -15,7 +15,8 @@ export function MapViewport({
   historyData,
   mapRef,
   trailSourceAddedRef,
-  markersRef
+  markersRef,
+  isLeftPanelCollapsed
 }) {
 
   // Initialize Maplibre GL Map once
@@ -168,7 +169,7 @@ export function MapViewport({
 
   return (
     <>
-      <div ref={mapContainerRef} className="map-viewport" />
+      <div ref={mapContainerRef} className={`map-viewport ${isLeftPanelCollapsed ? 'left-collapsed' : 'left-expanded'}`} />
       {selectedEntityData.name && (
         <div className="hud-overlay glass-panel glow-border-cyan">
           <div className="hud-item">
