@@ -11,25 +11,25 @@ export function TimelinePanel({
   historyData
 }) {
   return (
-    <section className={`timeline-panel glass-panel ${isLeftPanelCollapsed ? 'expanded-left' : ''} ${isRightPanelCollapsed ? 'expanded-right' : ''}`}>
+    <section className="timeline-panel glass-panel">
       <div className="timeline-header">
         <div className="timeline-title">
-          <MapIcon size={14} style={{ color: 'var(--accent-cyan)' }} />
+          <MapIcon size={12} style={{ color: 'var(--accent-cyan)' }} />
           <span>4D Time-Series Scrubber (Space + Time)</span>
         </div>
         <div className="timeline-controls">
           <button 
             className="c2-btn" 
-            style={{ padding: '4px 10px', fontSize: '0.75rem' }}
+            style={{ padding: '4px 8px', fontSize: '0.7rem' }}
             onClick={() => setIsTimelinePlaying(!isTimelinePlaying)}
             disabled={historyData.length === 0}
           >
-            {isTimelinePlaying ? <Pause size={12} /> : <Play size={12} />}
-            <span>{isTimelinePlaying ? 'Pause Playback' : 'Play Trail'}</span>
+            {isTimelinePlaying ? <Pause size={10} /> : <Play size={10} />}
+            <span>{isTimelinePlaying ? 'Pause' : 'Play Trail'}</span>
           </button>
           <div className="status-indicator">
             <span className={`status-dot ${timelineIndex !== 100 ? 'alert' : ''}`}></span>
-            <span style={{ fontSize: '0.75rem', fontWeight: '600' }}>
+            <span style={{ fontSize: '0.65rem', fontWeight: '600' }}>
               {timelineIndex === 100 ? 'LIVE TELEMETRY FEED' : 'HISTORICAL PLAYBACK'}
             </span>
           </div>

@@ -14,13 +14,13 @@ export function SidebarLeft({
   return (
     <section className={`side-panel left glass-panel ${isCollapsed ? 'collapsed' : ''}`}>
       <div className="panel-header">
-        <h2><List size={16} style={{ color: 'var(--accent-cyan)' }} /> Active Assets</h2>
-        <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Count: {fleet.length}</span>
+        <h2><List size={14} style={{ color: 'var(--accent-cyan)' }} /> Active Assets</h2>
+        <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Count: {fleet.length}</span>
       </div>
 
       <div className="panel-content">
-        {/* Fleet List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', overflowY: 'auto', maxHeight: '180px' }}>
+        {/* Fleet List — scrollable, no hard height cap */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', overflowY: 'auto', flexShrink: 0 }}>
           {fleet.map(entity => (
             <div 
               key={entity.id} 
@@ -51,8 +51,8 @@ export function SidebarLeft({
 
         {/* Command Control Console */}
         <div className="command-console">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', fontWeight: '600', fontSize: '0.75rem', textTransform: 'uppercase' }}>
-            <TermIcon size={14} /> C2 Operations Control
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-cyan)', fontWeight: '600', fontSize: '0.65rem', textTransform: 'uppercase' }}>
+            <TermIcon size={12} /> C2 Operations Control
           </div>
           <div className="console-actions-row">
             <button className="c2-btn primary" onClick={() => executeC2Command('ORBIT')}>Orbit Hold</button>
@@ -62,7 +62,7 @@ export function SidebarLeft({
           </div>
           <div className="console-terminal">
             {terminalLogs.map((logLine, idx) => (
-              <div key={idx} style={{ margin: '2px 0', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{logLine}</div>
+              <div key={idx} style={{ margin: '1px 0', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{logLine}</div>
             ))}
           </div>
         </div>
@@ -73,12 +73,12 @@ export function SidebarLeft({
             <span>Real-Time Alt/Speed profiles</span>
             <TrendingUp size={12} style={{ color: 'var(--accent-cyan)' }} />
           </div>
-          <div style={{ width: '100%', height: '115px' }}>
+          <div style={{ width: '100%', height: '100px' }}>
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={speedAltChartData} margin={{ top: 0, right: 0, left: -25, bottom: 0 }}>
+              <LineChart data={speedAltChartData} margin={{ top: 0, right: 0, left: -30, bottom: 0 }}>
                 <XAxis dataKey="time" hide />
-                <YAxis domain={['auto', 'auto']} style={{ fontSize: '0.65rem', fill: 'var(--text-secondary)' }} />
-                <Tooltip contentStyle={{ background: '#000', border: '1px solid var(--border-subtle)', fontSize: '0.7rem' }} />
+                <YAxis domain={['auto', 'auto']} style={{ fontSize: '0.6rem', fill: 'var(--text-secondary)' }} />
+                <Tooltip contentStyle={{ background: '#000', border: '1px solid var(--border-subtle)', fontSize: '0.65rem' }} />
                 <Line type="monotone" dataKey="Altitude" stroke="var(--accent-cyan)" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="Speed" stroke="var(--accent-blue)" strokeWidth={1.5} dot={false} />
               </LineChart>
